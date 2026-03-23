@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: mailcow-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: always
+
+  redis:
+    image: redis:alpine
+    container_name: mailcow-redis
+    restart: always
+
+  mysql:
+    image: mariadb:10.6
+    container_name: mailcow-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+
+  postfix:
+    image: boky/postfix
+    container_name: mailcow-postfix
+    environment:
+      HOSTNAME: mail.yourdomain.com
+    restart: always
+
+  dovecot:
+    image: dovecot/dovecot
+    container_name: mailcow-dovecot
+    restart: always
+
+volumes:
+  mysql_data:
